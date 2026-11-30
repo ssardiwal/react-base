@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Button, toast } from "@heroui/react";
+import { Button, toast, Spinner } from "@heroui/react";
 import { validateSignIn } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import { useForm } from "../hooks/useForm.js";
@@ -27,7 +27,7 @@ export default function SignIn() {
 	});
 
 	return (
-		<AuthLayout title="Sign In" description="Welcome back! Please enter your details to continue">
+		<AuthLayout title="Welcome back" description="Sign in to continue to your account">
 			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
 				<FormField
 					label="Email"
@@ -52,7 +52,8 @@ export default function SignIn() {
 				></FormField>
 
 				<Button type="submit" isDisabled={isSubmitting} className="w-full">
-					{isSubmitting ? "Signing in..." : "Sign in"}
+					{isSubmitting && <Spinner />}
+					{isSubmitting ? "Please wait" : "Sign in"}
 				</Button>
 			</form>
 

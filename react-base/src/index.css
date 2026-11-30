@@ -39,3 +39,10 @@ a {
         animation: none;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #09090b;
+        color: #fafafa;
+    }
+}

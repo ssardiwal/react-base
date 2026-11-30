@@ -1,6 +1,6 @@
 import { useForm } from "../hooks/useForm.js";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, toast } from "@heroui/react";
+import { Button, toast, Spinner } from "@heroui/react";
 import { validateSignup } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import AuthLayout from "../components/AuthLayout.jsx";
@@ -27,7 +27,7 @@ export default function SignUp() {
 	});
 
 	return (
-		<AuthLayout title="Sign Up" description="Create your account in minutes">
+		<AuthLayout title="Create account" description="Sign up to get started">
 			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
 				<FormField
 					label="Email"
@@ -59,14 +59,15 @@ export default function SignUp() {
 				></FormField>
 
 				<Button type="submit" isDisabled={isSubmitting} className="w-full">
-					{isSubmitting ? "Creating account ..." : "Create account"}
+					{isSubmitting && <Spinner />}
+					{isSubmitting ? "Creating account" : "Create account"}
 				</Button>
 			</form>
 
 			<p className="mt-6 text-center text-sm text-zinc-500">
 				Already have an account?{" "}
 				<Link to="/signin" className="font-medium hover:underline">
-					Sign In Now
+					Sign In
 				</Link>
 			</p>
 		</AuthLayout>
