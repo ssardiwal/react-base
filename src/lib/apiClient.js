@@ -1,0 +1,44 @@
+import axios from "axios";
+const BASE_URL = import.meta.env.VITE_API_URL;
+const DEFAULT_TIMEOUT_MS = import.meta.env.DEFAULT_TIMEOUT_MS;
+
+export const apiClient = axios.create({
+	baseURL: BASE_URL,
+	timeout: DEFAULT_TIMEOUT_MS,
+	headers: { "Content-Type": "application/json" },
+});
+
+export class ApiError extends Error {
+	constructor(msg, status, data = null) {
+		super(msg);
+		this.name = "ApiError";
+		this.status = status;
+		this.data = data;
+	}
+}
+
+// Attaches or removes the Authorization header for all future requests.
+export function setAuthToken(token) {
+	if (token) {
+		apiClient.defaults.headers.common.Authorization = `Bearer ${token}`;
+	} else {
+		delete apiClient.defaults.headers.common.Authorization;
+	}
+}
+
+// Returns response data directly and converts every failure into an ApiError.
+apiClient.interceptors.response.use(
+	(response) => response.data,
+	(error) => {
+		if (error.code === "ECONNABORTED") {
+			return Promise.reject(new ApiError("Request timed out", 408));
+		}
+
+		if (!error.response) {
+			return Promise.reject(new ApiError("Network error. Check your connection.", 0));
+		}
+
+		const { status, data } = error.response;
+		return Promise.reject(new ApiError(data?.message ?? "Request failed", status, data));
+	},
+);

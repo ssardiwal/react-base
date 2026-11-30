@@ -3,15 +3,12 @@ import { Button, toast, Spinner } from "@heroui/react";
 import { validateSignIn } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import { useForm } from "../hooks/useForm.js";
+import { apiClient } from "../lib/apiClient.js";
 import AuthLayout from "../components/AuthLayout.jsx";
+import { endpoints } from "../config/constants.js";
 
 export default function SignIn() {
 	const navigate = useNavigate();
-
-	const signin = (formValues) =>
-		new Promise((resolve) => {
-			setTimeout(() => resolve(formValues), 20000);
-		});
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
 		initialValues: { email: "", password: "" },
@@ -19,7 +16,8 @@ export default function SignIn() {
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
 			try {
-				await signin(formValues);
+				const data = await apiClient(endpoints?.auth?.login, formValues);
+				console.log(data);
 				navigate("/dashboard");
 				toast.success("Logged in " + formValues.email);
 			} catch {
