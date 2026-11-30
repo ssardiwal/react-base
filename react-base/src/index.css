@@ -1,2 +1,12 @@
+/* src/index.css */
 @import "tailwindcss";
 @import "@heroui/styles";
+
+:root {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: oklch(0.6204 0.195 253.83);
+}

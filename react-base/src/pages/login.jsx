@@ -1,24 +1,33 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { Button, Card, Input, Label, TextField, toast } from "@heroui/react";
+// src/pages/Login.jsx
+import { useForm } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Button, Card, toast } from "@heroui/react";
+import { validateLogin } from "../features/auth/validation.js";
+import { FormField } from "../components/FormField.jsx";
 
 export default function Login() {
-	const [form, setForm] = useState({ email: "sagarsardiwal1@gmail.com", password: "1234" });
-	const [loading, setLoading] = useState(false);
+	const navigate = useNavigate();
 
-	const handleSubmit = async (e) => {
-		e.preventDefault();
-		setLoading(true);
-		await new Promise((r) => setTimeout(r, 800)); // replace with API call
-		setLoading(false);
-		toast("Logged in");
+	const login = () => {
+		setTimeout(() => true, 1000);
 	};
-	useEffect(() => {
-		toast.success("use Effect Block 2");
-	}, []);
+
+	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
+		initialValues: { email: "", password: "" },
+		validate: validateLogin,
+		onSubmit: async (formValues) => {
+			try {
+				await login(formValues);
+				toast.success("Logged in");
+				navigate("/dashboard");
+			} catch {
+				toast.danger("Something went wrong. Please try again.");
+			}
+		},
+	});
 
 	return (
-		<div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-violet-50 via-white to-blue-50 px-4 dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900">
+		<div className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 dark:bg-zinc-950">
 			<Card className="w-full max-w-md p-8 shadow-xl">
 				<Card.Header className="mb-6 text-center">
 					<Card.Title className="text-2xl font-semibold">Welcome back</Card.Title>
@@ -26,35 +35,35 @@ export default function Login() {
 				</Card.Header>
 
 				<Card.Content>
-					<form onSubmit={handleSubmit} className="flex flex-col gap-5">
-						<TextField isRequired>
-							<Label>Email</Label>
-							<Input
-								type="email"
-								placeholder="you@example.com"
-								value={form.email}
-								onChange={(e) => setForm({ ...form, email: e.target.value })}
-							/>
-						</TextField>
+					<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+						<FormField
+							label="Email"
+							name="email"
+							type="email"
+							autoComplete="email"
+							placeholder="you@example.com"
+							value={values.email}
+							onChange={handleChange}
+							error={errors.email}
+						/>
 
-						<TextField isRequired>
-							<Label>Password</Label>
-							<Input
-								type="password"
-								placeholder="••••••••"
-								value={form.password}
-								onChange={(e) => setForm({ ...form, password: e.target.value })}
-							/>
-						</TextField>
+						<FormField
+							name="password"
+							type="password"
+							autoComplete="current-password"
+							placeholder="••••••••"
+							value={values.password}
+							onChange={handleChange}
+						></FormField>
 
-						<Button type="submit" isDisabled={loading} className="w-full">
-							{loading ? "Signing in..." : "Sign in"}
+						<Button type="submit" isDisabled={isSubmitting} className="w-full">
+							{isSubmitting ? "Signing in..." : "Sign in"}
 						</Button>
 					</form>
 
 					<p className="mt-6 text-center text-sm text-zinc-500">
 						Don't have an account?{" "}
-						<Link to="/signup" className="font-medium text-blue-600 hover:underline">
+						<Link to="/signup" className="font-medium hover:underline">
 							Create account
 						</Link>
 					</p>
