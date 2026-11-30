@@ -1,17 +1,19 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Button, toast, Spinner } from "@heroui/react";
-import { validateSignIn } from "../features/auth/validation.js";
+import { Button, Spinner } from "@heroui/react";
+import { validateLogin } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import { useForm } from "../hooks/useForm.js";
 import AuthLayout from "../components/AuthLayout.jsx";
 import { login } from "../services/auth.js";
+import { toaster } from "../services/toaster";
+import { Sparkles } from "@gravity-ui/icons";
 
-export default function SignIn() {
+export default function Login() {
 	const navigate = useNavigate();
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
 		initialValues: { email: "s@gmail.com", password: "12312312312" },
-		validate: validateSignIn,
+		validate: validateLogin,
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
 			try {
@@ -19,7 +21,10 @@ export default function SignIn() {
 				console.log(data);
 				navigate("/dashboard");
 				const name = data?.user.firstName + " " + data?.user.lastName;
-				toast.success("Welcome back " + name);
+				toaster.info("Welcome back " + name, {
+					description: "You're signed in.",
+					icon: Sparkles,
+				});
 			} catch (error) {
 				console.log(error);
 			}

@@ -21,7 +21,7 @@ function saveUser(user, rememberMe) {
 	}
 }
 
-export async function login({ email, password, rememberMe = false }) {
+export async function login({ rememberMe = false }) {
 	const data = await apiClient.post(endPoints.auth.login, {
 		username: "emilys",
 		password: "emilyspass",

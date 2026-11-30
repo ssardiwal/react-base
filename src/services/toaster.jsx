@@ -1,26 +1,55 @@
-// src/lib/toaster.js
+// src/lib/toaster.jsx
 import { toast } from "@heroui/react";
+import { CircleCheck, CircleExclamation, CircleInfo } from "@gravity-ui/icons";
 
 // HeroUI v3 has no "info" variant, so info maps to "accent".
 const VARIANTS = {
-	error: { variant: "danger", heading: "Error occured" },
-	warning: { variant: "warning", heading: "Please check every field" },
-	success: { variant: "success", heading: "Success" },
-	info: { variant: "accent", heading: "Information" },
-	default: { variant: "default", heading: "Information" },
+	error: {
+		variant: "danger",
+		icon: CircleExclamation,
+		heading: "Error occurred",
+		className: "bg-danger text-danger-foreground",
+	},
+	warning: {
+		variant: "warning",
+		icon: CircleExclamation,
+		heading: "Please check every field",
+		className: "bg-warning text-warning-foreground",
+	},
+	success: {
+		variant: "success",
+		icon: CircleCheck,
+		heading: "Success",
+		className: "bg-success text-success-foreground",
+	},
+	info: {
+		variant: "accent",
+		icon: CircleInfo,
+		heading: "Information",
+		className: "bg-accent text-accent-foreground",
+	},
+	default: {
+		variant: "default",
+		icon: CircleInfo,
+		heading: "Information",
+		className: "bg-default text-default-foreground",
+	},
 };
 
-function notify(type, heading, description, buttonText) {
-	const { variant, heading: defaultHeading } = VARIANTS[type];
+function notify(type, heading, options = {}) {
+	const { variant, icon: DefaultIcon, className, heading: defaultHeading } = VARIANTS[type];
+	const Icon = options?.icon ?? DefaultIcon;
 
 	const id = toast(heading ?? defaultHeading, {
 		variant,
-		description: description || undefined,
-		timeout: 3000,
-		actionProps: buttonText
+		description: options?.description || undefined,
+		timeout: options?.timeout ?? 3000,
+		indicator: <Icon />,
+		actionProps: options?.action
 			? {
-					children: "Dismiss",
-					onPress: () => toast.close(id),
+					children: options?.action?.label,
+					onPress: options?.action?.onPress,
+					className,
 					variant,
 				}
 			: undefined,
@@ -30,9 +59,10 @@ function notify(type, heading, description, buttonText) {
 }
 
 export const toaster = {
-	error: (heading, description, buttonText) => notify("error", heading, description, buttonText),
-	warning: (heading, description) => notify("warning", heading, description),
-	success: (heading, description) => notify("success", heading, description),
-	info: (heading, description) => notify("info", heading, description),
-	default: (heading, description) => notify("default", heading, description),
+	error: (heading, options) => notify("error", heading, options),
+	warning: (heading, options) => notify("warning", heading, options),
+	success: (heading, options) => notify("success", heading, options),
+	info: (heading, options) => notify("info", heading, options),
+	default: (heading, options) => notify("default", heading, options),
+	close: (id) => toast.close(id),
 };
