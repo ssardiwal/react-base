@@ -1,23 +1,23 @@
-import { useForm } from "react";
+import { useForm } from "../hooks/useForm";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, Card, toast } from "@heroui/react";
-import { validateLogin } from "../features/auth/validation.js";
+import { validateSignup } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 
 export default function SignUp() {
 	const navigate = useNavigate();
 
-	const login = () => {
+	const createAccount = () => {
 		setTimeout(() => true, 1000);
 	};
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
-		initialValues: { email: "", password: "" },
-		validate: validateLogin,
+		initialValues: { email: "", password: "", confirmPassword: "" },
+		validate: validateSignup,
 		onSubmit: async (formValues) => {
 			try {
-				await login(formValues);
-				toast.success("Logged in");
+				await createAccount(formValues);
+				toast.success("Account Creatad ");
 				navigate("/dashboard");
 			} catch {
 				toast.danger("Something went wrong. Please try again.");
@@ -47,23 +47,32 @@ export default function SignUp() {
 						/>
 
 						<FormField
+							label="Password"
 							name="password"
-							type="password"
 							autoComplete="current-password"
 							placeholder="••••••••"
 							value={values.password}
 							onChange={handleChange}
+							error={errors.password}
+						></FormField>
+						<FormField
+							label="Confirm Password"
+							name="confirmPassword"
+							placeholder="••••••••"
+							value={values.confirmPassword}
+							onChange={handleChange}
+							error={errors.confirmPassword}
 						></FormField>
 
 						<Button type="submit" isDisabled={isSubmitting} className="w-full">
-							{isSubmitting ? "Signing in..." : "Sign in"}
+							{isSubmitting ? "Creating account ..." : "Create account"}
 						</Button>
 					</form>
 
 					<p className="mt-6 text-center text-sm text-zinc-500">
-						Don't have an account?{" "}
-						<Link to="/signup" className="font-medium hover:underline">
-							Create account
+						Already have an account?{" "}
+						<Link to="/signin" className="font-medium hover:underline">
+							Sign in
 						</Link>
 					</p>
 				</Card.Content>

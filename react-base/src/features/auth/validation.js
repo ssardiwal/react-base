@@ -5,17 +5,17 @@ import { email, minLength, required, validate } from "../../lib/validation";
 const emailRules = [required("Email is required"), email("Enter a valid email address")];
 const passwordRules = [required("Password is required"), minLength(8, "Password must be at least 8 characters")];
 
-export const loginSchema = {
+export const signinSchema = {
 	email: emailRules,
 	password: passwordRules,
 };
 
 export const signupSchema = {
-	...loginSchema,
+	...signinSchema,
 	confirmPassword: [required("Please confirm your password")],
 };
 
-export const validateLogin = (values) => validate(values, loginSchema);
+export const validateSignIn = (values) => validate(values, signinSchema);
 
 export function validateSignup(values) {
 	const errors = validate(values, signupSchema);
