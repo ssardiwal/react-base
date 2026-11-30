@@ -17,13 +17,9 @@ export default function SignUp() {
 		validate: validateSignup,
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
-			try {
-				await createAccount(formValues);
-				toast.success("Account Creatad ");
-				navigate("/dashboard");
-			} catch {
-				toast.danger("Something went wrong. Please try again.");
-			}
+			await createAccount(formValues);
+			toast.success("Account Creatad ");
+			navigate("/dashboard");
 		},
 	});
 

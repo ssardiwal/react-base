@@ -3,25 +3,24 @@ import { Button, toast, Spinner } from "@heroui/react";
 import { validateSignIn } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import { useForm } from "../hooks/useForm.js";
-import { apiClient } from "../lib/apiClient.js";
 import AuthLayout from "../components/AuthLayout.jsx";
-import { endpoints } from "../config/constants.js";
+import { login } from "../services/auth.js";
 
 export default function SignIn() {
 	const navigate = useNavigate();
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
-		initialValues: { email: "", password: "" },
+		initialValues: { email: "s@gmail.com", password: "12312312312" },
 		validate: validateSignIn,
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
 			try {
-				const data = await apiClient(endpoints?.auth?.login, formValues);
+				const data = await login(formValues);
 				console.log(data);
 				navigate("/dashboard");
 				toast.success("Logged in " + formValues.email);
-			} catch {
-				toast.danger("Something went wrong. Please try again.");
+			} catch (error) {
+				console.log(error);
 			}
 		},
 	});

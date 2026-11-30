@@ -1,4 +1,5 @@
 import axios from "axios";
+import { toaster } from "../services/toaster.jsx";
 const BASE_URL = import.meta.env.VITE_API_URL;
 const DEFAULT_TIMEOUT_MS = import.meta.env.DEFAULT_TIMEOUT_MS;
 
@@ -36,6 +37,9 @@ apiClient.interceptors.response.use(
 
 		if (!error.response) {
 			return Promise.reject(new ApiError("Network error. Check your connection.", 0));
+		}
+		if (error.status === 400) {
+			toaster.error(error?.message || "Error 400: Bad Request", error?.response?.data?.message, "Dimiss");
 		}
 
 		const { status, data } = error.response;

@@ -1,4 +1,5 @@
 // src/services/auth.js
+import { endPoints } from "../config/constants";
 import { apiClient, setAuthToken } from "../lib/apiClient";
 
 const STORAGE_KEY = "user";
@@ -20,9 +21,9 @@ function saveUser(user, rememberMe) {
 	}
 }
 
-export async function login({ username, password, rememberMe = false }) {
-	const data = await apiClient.post("/auth/login", {
-		username,
+export async function login({ email, password, rememberMe = false }) {
+	const data = await apiClient.post(endPoints.auth.login, {
+		email,
 		password,
 		expiresInMins: 30,
 	});
