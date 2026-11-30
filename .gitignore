@@ -1,1 +1,36 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+build/
+
+# Local environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Keep this template in Git so teammates know which variables exist
+!.env.example
+
+# Tooling cache
+.vite/
+node_modules/.vite/
+*.tsbuildinfo
+coverage/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+*.swp
