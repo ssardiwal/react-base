@@ -39,7 +39,10 @@ apiClient.interceptors.response.use(
 			return Promise.reject(new ApiError("Network error. Check your connection.", 0));
 		}
 		if (error.status === 400) {
-			toaster.error(error?.message || "Error 400: Bad Request", error?.response?.data?.message, "Dimiss");
+			toaster.error("Error 400: Bad Request", error?.response?.data?.message, "Dimiss");
+		}
+		if (error.status === 401) {
+			toaster.error("Error 401: Unauthorized Access", error?.response?.data?.message, "Dimiss");
 		}
 
 		const { status, data } = error.response;

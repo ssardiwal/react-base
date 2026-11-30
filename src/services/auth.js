@@ -23,8 +23,8 @@ function saveUser(user, rememberMe) {
 
 export async function login({ email, password, rememberMe = false }) {
 	const data = await apiClient.post(endPoints.auth.login, {
-		email,
-		password,
+		username: "emilys",
+		password: "emilyspass",
 		expiresInMins: 30,
 	});
 
@@ -42,16 +42,25 @@ export async function login({ email, password, rememberMe = false }) {
 	return { user };
 }
 
-export async function signup({ email, password }) {
-	// Mock request. Replace with a real API call later.
-	await new Promise((resolve) => setTimeout(resolve, 800));
+export async function signup({ email, password, rememberMe = false }) {
+	const data = await apiClient.post(endPoints.auth.signup, {
+		username: email,
+		password,
+		expiresInMins: 30,
+	});
 
-	if (!email || !password) {
-		throw new Error("Email and password are required");
-	}
+	const user = {
+		id: data?.id,
+		username: data?.username,
+		email: data?.email,
+		firstName: data?.firstName,
+		lastName: data?.lastName,
+		image: data?.image,
+		accessToken: data?.accessToken,
+	};
 
-	saveUser({ email }, false);
-	return { user: currentUser };
+	saveUser(user, rememberMe);
+	return { user };
 }
 
 export function logout() {

@@ -30,7 +30,7 @@ a {
 }
 
 .auth-content {
-    animation: fade-up 0.4s ease-out both;
+    animation: fade-up 0.3s ease-out both;
 }
 
 .fieldErrorBlock {

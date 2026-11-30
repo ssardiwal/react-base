@@ -18,7 +18,8 @@ export default function SignIn() {
 				const data = await login(formValues);
 				console.log(data);
 				navigate("/dashboard");
-				toast.success("Logged in " + formValues.email);
+				const name = data?.user.firstName + " " + data?.user.lastName;
+				toast.success("Welcome back " + name);
 			} catch (error) {
 				console.log(error);
 			}

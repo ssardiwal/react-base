@@ -4,22 +4,24 @@ import { Button, toast, Spinner } from "@heroui/react";
 import { validateSignup } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import AuthLayout from "../components/AuthLayout.jsx";
+import { signup } from "../services/auth.js";
 
 export default function SignUp() {
 	const navigate = useNavigate();
-
-	const createAccount = () => {
-		setTimeout(() => true, 1000);
-	};
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
 		initialValues: { email: "", password: "", confirmPassword: "" },
 		validate: validateSignup,
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
-			await createAccount(formValues);
-			toast.success("Account Creatad ");
-			navigate("/dashboard");
+			try {
+				const data = await signup(formValues);
+				console.log(data);
+				toast.success("Account Creatad ");
+				navigate("/dashboard");
+			} catch (error) {
+				console.log(error);
+			}
 		},
 	});
 
@@ -29,6 +31,7 @@ export default function SignUp() {
 				<FormField
 					label="Email"
 					name="email"
+					disabled={isSubmitting}
 					type="email"
 					autoComplete="email"
 					placeholder="you@example.com"
@@ -40,6 +43,7 @@ export default function SignUp() {
 				<FormField
 					label="Password"
 					name="password"
+					disabled={isSubmitting}
 					autoComplete="current-password"
 					placeholder="••••••••"
 					value={values.password}
@@ -49,6 +53,7 @@ export default function SignUp() {
 				<FormField
 					label="Confirm Password"
 					name="confirmPassword"
+					disabled={isSubmitting}
 					placeholder="••••••••"
 					value={values.confirmPassword}
 					onChange={handleChange}
