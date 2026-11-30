@@ -1,13 +1,16 @@
 import { useNavigate } from "react-router-dom";
 import { Button, Card, toast } from "@heroui/react";
-import { getCurrentUser, logout } from "../services/auth";
+import { useState } from "react";
 
 export default function Dashboard() {
 	const navigate = useNavigate();
-	const user = getCurrentUser();
 
+	const [user, setUserDetails] = useState({
+		email: "dummy email",
+		name: "Dummy Users",
+	});
 	const handleLogout = () => {
-		logout();
+		setUserDetails({});
 		toast("Logged out");
 		navigate("/login", { replace: true });
 	};

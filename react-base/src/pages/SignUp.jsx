@@ -1,9 +1,9 @@
-import { useForm } from "../hooks/useForm";
+import { useForm } from "../hooks/useForm.js";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, Card, toast } from "@heroui/react";
+import { Button, toast } from "@heroui/react";
 import { validateSignup } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
-import AuthLayout from "../components/AuthLayout";
+import AuthLayout from "../components/AuthLayout.jsx";
 
 export default function SignUp() {
 	const navigate = useNavigate();
@@ -28,7 +28,7 @@ export default function SignUp() {
 
 	return (
 		<AuthLayout title="Sign Up" description="Create your account in minutes">
-			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
 				<FormField
 					label="Email"
 					name="email"

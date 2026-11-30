@@ -28,7 +28,7 @@ export default function SignIn() {
 
 	return (
 		<AuthLayout title="Sign In" description="Welcome back! Please enter your details to continue">
-			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
 				<FormField
 					label="Email"
 					name="email"
