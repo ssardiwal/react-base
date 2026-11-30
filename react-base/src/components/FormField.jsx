@@ -2,7 +2,7 @@
 import { FieldError, Input, Label, TextField } from "@heroui/react";
 import { useState } from "react";
 import { Button, InputGroup } from "@heroui/react";
-import { Eye, EyeSlash } from "@gravity-ui/icons";
+import { Eye, EyeSlash, CircleExclamation } from "@gravity-ui/icons";
 
 export function FormField({ label, error, ...inputProps }) {
 	const isPassword = inputProps?.name.toLowerCase()?.includes("password");
@@ -30,7 +30,10 @@ export function FormField({ label, error, ...inputProps }) {
 				) : (
 					<Input {...inputProps} />
 				)}
-				<FieldError>{error}</FieldError>
+				<FieldError className="fieldErrorBlock">
+					<CircleExclamation />
+					{error}
+				</FieldError>
 			</TextField>
 		</>
 	);
