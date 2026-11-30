@@ -8,18 +8,20 @@ import AuthLayout from "../components/AuthLayout.jsx";
 export default function SignIn() {
 	const navigate = useNavigate();
 
-	const signin = () => {
-		setTimeout(() => true, 1000);
-	};
+	const signin = (formValues) =>
+		new Promise((resolve) => {
+			setTimeout(() => resolve(formValues), 20000);
+		});
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
 		initialValues: { email: "", password: "" },
 		validate: validateSignIn,
 		onSubmit: async (formValues) => {
+			if (isSubmitting) return;
 			try {
 				await signin(formValues);
-				toast.success("Logged in");
 				navigate("/dashboard");
+				toast.success("Logged in " + formValues.email);
 			} catch {
 				toast.danger("Something went wrong. Please try again.");
 			}
@@ -33,6 +35,7 @@ export default function SignIn() {
 					label="Email"
 					name="email"
 					type="email"
+					disabled={isSubmitting}
 					autoComplete="email"
 					placeholder="you@example.com"
 					value={values.email}
@@ -44,6 +47,7 @@ export default function SignIn() {
 					label="Password"
 					name="password"
 					type="password"
+					disabled={isSubmitting}
 					autoComplete="current-password"
 					placeholder="••••••••"
 					value={values.password}
@@ -51,8 +55,8 @@ export default function SignIn() {
 					error={errors.password}
 				></FormField>
 
-				<Button type="submit" isDisabled={isSubmitting} className="w-full">
-					{isSubmitting && <Spinner />}
+				<Button type="submit" className="w-full">
+					{isSubmitting && <Spinner size="sm" className="text-white" />}
 					{isSubmitting ? "Please wait" : "Sign in"}
 				</Button>
 			</form>

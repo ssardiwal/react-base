@@ -16,6 +16,7 @@ export function FormField({ label, error, ...inputProps }) {
 						<InputGroup.Input {...inputProps} type={isVisible ? "text" : "password"} />
 						<InputGroup.Suffix className="pe-0">
 							<Button
+								isDisabled={inputProps.disabled}
 								isIconOnly
 								aria-label={isVisible ? "Hide password" : "Show password"}
 								size="sm"

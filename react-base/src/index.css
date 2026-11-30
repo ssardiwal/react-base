@@ -6,8 +6,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
 
-    --accent: oklch(0.55 0.2 300);
-    /* --radius: 0.2rem; */
+    /* --accent: oklch(0.55 0.2 300); */
 }
 
 body {
@@ -34,6 +33,7 @@ a {
     animation: fade-up 0.4s ease-out both;
 }
 
+/* 
 @media (prefers-reduced-motion: reduce) {
     .auth-content {
         animation: none;
@@ -45,4 +45,4 @@ a {
         background-color: #09090b;
         color: #fafafa;
     }
-}
+} */

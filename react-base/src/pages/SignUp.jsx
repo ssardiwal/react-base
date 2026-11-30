@@ -16,6 +16,7 @@ export default function SignUp() {
 		initialValues: { email: "", password: "", confirmPassword: "" },
 		validate: validateSignup,
 		onSubmit: async (formValues) => {
+			if (isSubmitting) return;
 			try {
 				await createAccount(formValues);
 				toast.success("Account Creatad ");
@@ -58,7 +59,7 @@ export default function SignUp() {
 					error={errors.confirmPassword}
 				></FormField>
 
-				<Button type="submit" isDisabled={isSubmitting} className="w-full">
+				<Button type="submit" className="w-full">
 					{isSubmitting && <Spinner />}
 					{isSubmitting ? "Creating account" : "Create account"}
 				</Button>
