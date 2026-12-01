@@ -51,7 +51,6 @@ export async function signup({ email, password, rememberMe = false }) {
 }
 
 export function logout(navigate) {
-	localStorage.removeItem(STORAGE_KEY);
 	sessionStorage.removeItem(STORAGE_KEY);
 
 	toaster.info("Logged out", {
