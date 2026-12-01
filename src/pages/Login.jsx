@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { Button, Spinner } from "@heroui/react";
+import { Button, Checkbox, Spinner } from "@heroui/react";
 import { validateLogin } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import { useForm } from "../hooks/useForm.js";
@@ -7,9 +7,11 @@ import AuthLayout from "../components/AuthLayout.jsx";
 import { login } from "../services/auth.js";
 import { toaster } from "../services/toaster";
 import { Sparkles } from "@gravity-ui/icons";
+import { useState } from "react";
 
 export default function Login() {
 	const navigate = useNavigate();
+	const [rememberMe, setRememberMe] = useState(false);
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
 		initialValues: { email: "s@gmail.com", password: "12312312312" },
@@ -17,7 +19,7 @@ export default function Login() {
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
 			try {
-				const data = await login(formValues);
+				const data = await login(formValues, { rememberMe });
 				navigate("/dashboard");
 				const name = data?.user.firstName + " " + data?.user.lastName;
 				toaster.info("Welcome back " + name, {
@@ -56,6 +58,20 @@ export default function Login() {
 					onChange={handleChange}
 					error={errors.password}
 				></FormField>
+
+				<Checkbox
+					name="rememberMe"
+					isSelected={rememberMe}
+					onChange={setRememberMe}
+					isDisabled={isSubmitting}
+				>
+					<Checkbox.Content>
+						<Checkbox.Control>
+							<Checkbox.Indicator />
+						</Checkbox.Control>
+						Remember me
+					</Checkbox.Content>
+				</Checkbox>
 
 				<Button type="submit" className="w-full">
 					{isSubmitting && <Spinner size="sm" className="text-white" />}

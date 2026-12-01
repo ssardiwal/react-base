@@ -28,11 +28,11 @@ export const getUserDetails = (keyName) => {
 	}
 	return null;
 };
-export async function login({ rememberMe = false }) {
+export async function login(formValues, { rememberMe = false }) {
 	const user = await apiClient.post(endPoints.auth.login, {
-		username: "emilys",
-		password: "emilyspass",
-		expiresInMins: 30,
+		username: formValues?.email, // change according to api supported params
+		password: formValues?.password, // change according to api supported params
+		expiresInMins: 30, // change according to api supported params
 	});
 
 	saveUser(user, rememberMe);

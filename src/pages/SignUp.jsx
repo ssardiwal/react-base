@@ -1,14 +1,16 @@
 import { useForm } from "../hooks/useForm.js";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, Spinner } from "@heroui/react";
+import { Button, Checkbox, Spinner } from "@heroui/react";
 import { validateSignup } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import AuthLayout from "../components/AuthLayout.jsx";
 import { signup } from "../services/auth.js";
 import { toaster } from "../services/toaster";
+import { useState } from "react";
 
 export default function SignUp() {
 	const navigate = useNavigate();
+	const [rememberMe, setRememberMe] = useState(false);
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
 		initialValues: { email: "", password: "", confirmPassword: "" },
@@ -16,7 +18,7 @@ export default function SignUp() {
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
 			try {
-				const data = await signup(formValues);
+				const data = await signup({ ...formValues, rememberMe });
 				console.log(data);
 				toaster.success("Account created", {
 					description: "You're signed in.",
@@ -62,6 +64,20 @@ export default function SignUp() {
 					onChange={handleChange}
 					error={errors.confirmPassword}
 				></FormField>
+
+				<Checkbox
+					name="rememberMe"
+					isSelected={rememberMe}
+					onChange={setRememberMe}
+					isDisabled={isSubmitting}
+				>
+					<Checkbox.Content>
+						<Checkbox.Control>
+							<Checkbox.Indicator />
+						</Checkbox.Control>
+						Remember me
+					</Checkbox.Content>
+				</Checkbox>
 
 				<Button type="submit" className="w-full">
 					{isSubmitting && <Spinner />}
