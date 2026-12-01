@@ -15,7 +15,7 @@ export default function App() {
 				<Route path="/signup" element={<SignUp />} />
 
 				{/* <Route element={<ProtectedRoute />}> */}
-				<Route path="/dashboard" element={<Dashboard />} />
+					<Route path="/dashboard" element={<Dashboard />} />
 				{/* </Route> */}
 
 				<Route path="*" element={<Navigate to="/login" replace />} />

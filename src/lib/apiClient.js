@@ -1,5 +1,6 @@
 import axios from "axios";
 import { toaster } from "../services/toaster.jsx";
+import { getUserDetails } from "../services/auth.js";
 const BASE_URL = import.meta.env.VITE_API_URL;
 const DEFAULT_TIMEOUT_MS = import.meta.env.DEFAULT_TIMEOUT_MS;
 
@@ -18,15 +19,18 @@ export class ApiError extends Error {
 	}
 }
 
-// Attaches or removes the Authorization header for all future requests.
-export function setAuthToken(token) {
-	if (token) {
-		apiClient.defaults.headers.common.Authorization = `Bearer ${token}`;
-	} else {
-		delete apiClient.defaults.headers.common.Authorization;
-	}
-}
-
+apiClient.interceptors.request.use(
+	(config) => {
+		const token = getUserDetails("token");
+		if (token) {
+			config.headers.Authorization = "Bearer " + token;
+		} else {
+			delete config.headers.Authorization;
+		}
+		return config;
+	},
+	(error) => Promise.reject(error),
+);
 // Returns response data directly and converts every failure into an ApiError.
 apiClient.interceptors.response.use(
 	(response) => response.data,

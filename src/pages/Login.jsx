@@ -18,7 +18,6 @@ export default function Login() {
 			if (isSubmitting) return;
 			try {
 				const data = await login(formValues);
-				console.log(data);
 				navigate("/dashboard");
 				const name = data?.user.firstName + " " + data?.user.lastName;
 				toaster.info("Welcome back " + name, {

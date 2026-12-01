@@ -1,16 +1,17 @@
 import { useNavigate } from "react-router-dom";
 import { Button, Card, toast } from "@heroui/react";
-import { useState } from "react";
+import { useEffect } from "react";
+import { getUserDetails, logout } from "../services/auth";
 
 export default function Dashboard() {
 	const navigate = useNavigate();
+	const userDetails = getUserDetails();
 
-	const [user, setUserDetails] = useState({
-		email: "dummy email",
-		name: "Dummy Users",
-	});
+	useEffect(() => {
+		console.log("call dashboard api");
+	}, []);
 	const handleLogout = () => {
-		setUserDetails({});
+		logout();
 		toast("Logged out");
 		navigate("/login", { replace: true });
 	};
@@ -21,7 +22,7 @@ export default function Dashboard() {
 				<header className="flex items-center justify-between">
 					<div>
 						<h1 className="text-2xl font-semibold">Dashboard</h1>
-						<p className="text-sm text-zinc-500">{user?.email}</p>
+						<p className="text-sm text-zinc-500">{userDetails?.email}</p>
 					</div>
 					<Button onPress={handleLogout}>Log out</Button>
 				</header>
@@ -29,7 +30,7 @@ export default function Dashboard() {
 				<div className="grid gap-6 sm:grid-cols-2">
 					<Card className="p-6">
 						<Card.Header>
-							<Card.Title>Welcome</Card.Title>
+							<Card.Title>Welcome back {userDetails?.firstName}</Card.Title>
 							<Card.Description>You're signed in and ready to go.</Card.Description>
 						</Card.Header>
 					</Card>
@@ -37,7 +38,7 @@ export default function Dashboard() {
 					<Card className="p-6">
 						<Card.Header>
 							<Card.Title>Account</Card.Title>
-							<Card.Description>Signed in as {user?.email}</Card.Description>
+							<Card.Description>Signed in as {userDetails?.email}</Card.Description>
 						</Card.Header>
 					</Card>
 				</div>
