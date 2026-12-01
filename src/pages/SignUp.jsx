@@ -18,21 +18,22 @@ export default function SignUp() {
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
 			try {
-				const data = await signup({ ...formValues, rememberMe });
-				console.log(data);
+				await signup({ ...formValues, rememberMe });
 				toaster.success("Account created", {
 					description: "You're signed in.",
 				});
 				navigate("/dashboard");
 			} catch (error) {
-				console.log(error);
+				toaster.error("Account creation failed", {
+					description: error instanceof Error ? error.message : "Please try again.",
+				});
 			}
 		},
 	});
 
 	return (
 		<AuthLayout title="Create account" description="Sign up to get started">
-			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
 				<FormField
 					label="Email"
 					name="email"
@@ -49,7 +50,7 @@ export default function SignUp() {
 					label="Password"
 					name="password"
 					disabled={isSubmitting}
-					autoComplete="current-password"
+					autoComplete="new-password"
 					placeholder="••••••••"
 					value={values.password}
 					onChange={handleChange}
@@ -59,6 +60,7 @@ export default function SignUp() {
 					label="Confirm Password"
 					name="confirmPassword"
 					disabled={isSubmitting}
+					autoComplete="new-password"
 					placeholder="••••••••"
 					value={values.confirmPassword}
 					onChange={handleChange}
@@ -79,15 +81,15 @@ export default function SignUp() {
 					</Checkbox.Content>
 				</Checkbox>
 
-				<Button type="submit" className="w-full">
-					{isSubmitting && <Spinner />}
+				<Button type="submit" size="lg" fullWidth>
+					{isSubmitting && <Spinner size="sm" className="text-white" />}
 					{isSubmitting ? "Creating account" : "Create account"}
 				</Button>
 			</form>
 
-			<p className="mt-6 text-center text-sm text-zinc-500">
+			<p className="m-0 text-center text-sm text-muted">
 				Already have an account?{" "}
-				<Link to="/login" className="font-medium hover:underline">
+				<Link to="/login" className="font-medium text-accent underline-offset-4 hover:underline">
 					Sign In
 				</Link>
 			</p>

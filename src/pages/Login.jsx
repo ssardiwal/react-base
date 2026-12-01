@@ -14,27 +14,29 @@ export default function Login() {
 	const [rememberMe, setRememberMe] = useState(false);
 
 	const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm({
-		initialValues: { email: "s@gmail.com", password: "12312312312" },
+		initialValues: { email: "", password: "" },
 		validate: validateLogin,
 		onSubmit: async (formValues) => {
 			if (isSubmitting) return;
 			try {
 				const data = await login(formValues, { rememberMe });
 				navigate("/dashboard");
-				const name = data?.user.firstName + " " + data?.user.lastName;
-				toaster.info("Welcome back " + name, {
+				const name = data.user.firstName ? `Welcome back, ${data.user.firstName}` : "Welcome back";
+				toaster.info(name, {
 					description: "You're signed in.",
 					icon: Sparkles,
 				});
 			} catch (error) {
-				console.log(error);
+				toaster.error("Sign in failed", {
+					description: error instanceof Error ? error.message : "Please try again.",
+				});
 			}
 		},
 	});
 
 	return (
 		<AuthLayout title="Welcome back" description="Sign in to continue to your account">
-			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+			<form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
 				<FormField
 					label="Email"
 					name="email"
@@ -59,12 +61,7 @@ export default function Login() {
 					error={errors.password}
 				></FormField>
 
-				<Checkbox
-					name="rememberMe"
-					isSelected={rememberMe}
-					onChange={setRememberMe}
-					isDisabled={isSubmitting}
-				>
+				<Checkbox name="rememberMe" isSelected={rememberMe} onChange={setRememberMe} isDisabled={isSubmitting}>
 					<Checkbox.Content>
 						<Checkbox.Control>
 							<Checkbox.Indicator />
@@ -73,15 +70,15 @@ export default function Login() {
 					</Checkbox.Content>
 				</Checkbox>
 
-				<Button type="submit" className="w-full">
+				<Button type="submit" size="lg" fullWidth>
 					{isSubmitting && <Spinner size="sm" className="text-white" />}
 					{isSubmitting ? "Please wait" : "Sign in"}
 				</Button>
 			</form>
 
-			<p className="mt-6 text-center text-sm text-zinc-500">
+			<p className="m-0 text-center text-sm text-muted">
 				Don't have an account?{" "}
-				<Link to="/signup" className="font-medium hover:underline">
+				<Link to="/signup" className="font-medium text-accent underline-offset-4 hover:underline">
 					Create account
 				</Link>
 			</p>

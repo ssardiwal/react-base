@@ -1,10 +1,8 @@
 import axios from "axios";
-import { toaster } from "../services/toaster.jsx";
 import { getUserDetails } from "../services/auth.js";
 const BASE_URL = import.meta.env.VITE_API_URL;
-const configuredTimeout = Number(import.meta.env.VITE_DEFAULT_TIMEOUT_MS ?? import.meta.env.DEFAULT_TIMEOUT_MS);
-const DEFAULT_TIMEOUT_MS =
-	Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : 10000;
+const configuredTimeout = Number(import.meta.env.VITE_DEFAULT_TIMEOUT_MS);
+const DEFAULT_TIMEOUT_MS = Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : 10000;
 
 export const apiClient = axios.create({
 	baseURL: BASE_URL,
@@ -43,12 +41,6 @@ apiClient.interceptors.response.use(
 
 		if (!error.response) {
 			return Promise.reject(new ApiError("Network error. Check your connection.", 0));
-		}
-		if (error.status === 400) {
-			toaster.error("Error 400: Bad Request", error?.response?.data?.message, "Dimiss");
-		}
-		if (error.status === 401) {
-			toaster.error("Error 401: Unauthorized Access", error?.response?.data?.message, "Dimiss");
 		}
 
 		const { status, data } = error.response;

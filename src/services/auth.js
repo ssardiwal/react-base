@@ -28,11 +28,10 @@ export const getUserDetails = (keyName) => {
 	}
 	return null;
 };
-export async function login(formValues, { rememberMe = false }) {
+export async function login(formValues, { rememberMe = false } = {}) {
 	const user = await apiClient.post(endPoints.auth.login, {
-		username: formValues?.email, // change according to api supported params
-		password: formValues?.password, // change according to api supported params
-		expiresInMins: 30, // change according to api supported params
+		email: formValues.email,
+		password: formValues.password,
 	});
 
 	saveUser(user, rememberMe);
@@ -41,9 +40,8 @@ export async function login(formValues, { rememberMe = false }) {
 
 export async function signup({ email, password, rememberMe = false }) {
 	const user = await apiClient.post(endPoints.auth.signup, {
-		username: email,
+		email,
 		password,
-		expiresInMins: 30,
 	});
 
 	saveUser(user, rememberMe);
@@ -64,4 +62,4 @@ export function logout(navigate) {
 	}
 }
 
-export const isAuthenticated = () => Boolean(getUserDetails());
+export const isAuthenticated = () => Boolean(getUserDetails("accessToken"));

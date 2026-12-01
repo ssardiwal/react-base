@@ -5,9 +5,15 @@ import SignUp from "./pages/SignUp";
 import { useOnlineStatus } from "./hooks/userOnlineStatus";
 import Login from "./pages/Login";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { APP_NAME } from "./config/constants.js";
+import { useEffect } from "react";
 
 export default function App() {
 	useOnlineStatus();
+	useEffect(() => {
+		document.title = APP_NAME;
+	}, []);
+
 	return (
 		<BrowserRouter>
 			<Routes>

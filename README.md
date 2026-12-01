@@ -15,20 +15,24 @@ A reusable starting point for React applications with authentication screens, pr
 
 ## Get Started
 
-Requires Node.js 20+ and npm.
+Requires Node.js 20.19+, 22.13+, or 24+ and npm.
 
 ```bash
 npm install
+cp .env.example .env
 ```
 
-Create `.env` in the project root:
+Set these values in `.env`:
 
 ```env
-VITE_API_URL=https://your-api.example.com
+VITE_APP_NAME="React Base"
+VITE_API_URL=https://api.example.com
 VITE_DEFAULT_TIMEOUT_MS=10000
 ```
 
-`VITE_API_URL` is required. The timeout defaults to 10 seconds. Vite exposes `VITE_` variables in the browser, so do not put secrets in them.
+Replace the example API URL with your backend's base URL (include any required prefix, such as `/api`). The request timeout defaults to 10 seconds. `VITE_APP_NAME` controls the in-app brand and document title.
+
+Vite exposes `VITE_` variables in the browser. Use them only for public configuration; never put API secrets or private keys in `.env`.
 
 ```bash
 npm run dev
@@ -45,7 +49,9 @@ npm run lint
 | `/dashboard` | Protected dashboard |
 | `/` or unknown path | Redirect to `/login` |
 
-Auth endpoints are configured in `src/config/constants.js`: `POST /auth/login`, `POST /auth/signup`, and `GET /auth/me`. The API client reads `accessToken` from the saved user record and sends it as a bearer token. Request failures are converted to `ApiError`; 400 and 401 responses also show a toast.
+The authentication endpoints are configured in `src/config/constants.js`. The starter sends `POST /auth/login` and `POST /auth/signup` with `{ "email": "...", "password": "..." }`. Both endpoints are expected to return a JSON object containing an `accessToken`; optional `email`, `firstName`, and `lastName` fields are used by the dashboard and welcome message.
+
+The API client sends the saved `accessToken` as a bearer token. If your backend uses different paths, request fields, or response shapes, update `src/config/constants.js` and `src/services/auth.js` to match it. Failed requests are normalized to `ApiError` and auth forms show the returned error message.
 
 ## Toast Service
 
@@ -84,6 +90,6 @@ public/               Static assets and app screenshot
 
 ## Notes
 
-- Login currently uses demo credentials in `src/services/auth.js`; the entered email and password are not sent. Replace this behavior when connecting your own API.
-- Sign-up sends the entered email as the API username.
-- Auth data is stored in browser storage for this starter. Choose a production-appropriate session strategy before deploying.
+- The app requires a backend that implements the documented auth contract; no demo credentials or mock API are included.
+- “Remember me” stores auth data in `localStorage`; otherwise it uses `sessionStorage`. This is a simple starter strategy, not a substitute for a production security review. Consider secure, `HttpOnly`, `SameSite` cookies and your backend's session guidance for production.
+- The dashboard displays profile fields returned by the auth API and stored in the browser. Extend it to fetch additional profile data if your app needs that.
