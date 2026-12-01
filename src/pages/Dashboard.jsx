@@ -1,19 +1,22 @@
 import { useNavigate } from "react-router-dom";
-import { Button, Card, toast } from "@heroui/react";
-import { useEffect } from "react";
+import { Button, Card } from "@heroui/react";
 import { getUserDetails, logout } from "../services/auth";
+import { apiClient } from "../lib/apiClient";
+import { useEffect } from "react";
 
 export default function Dashboard() {
 	const navigate = useNavigate();
 	const userDetails = getUserDetails();
 
 	useEffect(() => {
-		console.log("call dashboard api");
+		const getData = async () => {
+			const data = await apiClient("/auth/me");
+			console.log(data);
+		};
+		getData();
 	}, []);
 	const handleLogout = () => {
-		logout();
-		toast("Logged out");
-		navigate("/login", { replace: true });
+		logout(navigate);
 	};
 
 	return (

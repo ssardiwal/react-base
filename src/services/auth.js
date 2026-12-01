@@ -1,6 +1,8 @@
 // src/services/auth.js
 import { endPoints } from "../config/constants";
 import { apiClient } from "../lib/apiClient";
+import { toaster } from "./toaster";
+import { ArrowRightFromSquare } from "@gravity-ui/icons";
 const STORAGE_KEY = "userDetails";
 
 function saveUser(userDetails, rememberMe) {
@@ -48,9 +50,18 @@ export async function signup({ email, password, rememberMe = false }) {
 	return { user };
 }
 
-export function logout() {
+export function logout(navigate) {
 	localStorage.removeItem(STORAGE_KEY);
 	sessionStorage.removeItem(STORAGE_KEY);
+
+	toaster.info("Logged out", {
+		description: "You've been signed out safely.",
+		icon: ArrowRightFromSquare,
+	});
+
+	if (navigate) {
+		navigate("/login", { replace: true });
+	}
 }
 
 export const isAuthenticated = () => Boolean(getUserDetails());

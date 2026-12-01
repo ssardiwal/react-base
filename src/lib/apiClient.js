@@ -21,7 +21,7 @@ export class ApiError extends Error {
 
 apiClient.interceptors.request.use(
 	(config) => {
-		const token = getUserDetails("token");
+		const token = getUserDetails("accessToken");
 		if (token) {
 			config.headers.Authorization = "Bearer " + token;
 		} else {
