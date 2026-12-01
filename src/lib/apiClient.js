@@ -2,7 +2,9 @@ import axios from "axios";
 import { toaster } from "../services/toaster.jsx";
 import { getUserDetails } from "../services/auth.js";
 const BASE_URL = import.meta.env.VITE_API_URL;
-const DEFAULT_TIMEOUT_MS = import.meta.env.DEFAULT_TIMEOUT_MS;
+const configuredTimeout = Number(import.meta.env.VITE_DEFAULT_TIMEOUT_MS ?? import.meta.env.DEFAULT_TIMEOUT_MS);
+const DEFAULT_TIMEOUT_MS =
+	Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : 10000;
 
 export const apiClient = axios.create({
 	baseURL: BASE_URL,

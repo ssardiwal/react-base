@@ -1,10 +1,11 @@
 import { useForm } from "../hooks/useForm.js";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, toast, Spinner } from "@heroui/react";
+import { Button, Spinner } from "@heroui/react";
 import { validateSignup } from "../features/auth/validation.js";
 import { FormField } from "../components/FormField.jsx";
 import AuthLayout from "../components/AuthLayout.jsx";
 import { signup } from "../services/auth.js";
+import { toaster } from "../services/toaster";
 
 export default function SignUp() {
 	const navigate = useNavigate();
@@ -17,7 +18,9 @@ export default function SignUp() {
 			try {
 				const data = await signup(formValues);
 				console.log(data);
-				toast.success("Account Creatad ");
+				toaster.success("Account created", {
+					description: "You're signed in.",
+				});
 				navigate("/dashboard");
 			} catch (error) {
 				console.log(error);
